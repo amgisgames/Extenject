@@ -3,14 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+#if EXTENJECT_ADDRESSABLES
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
-
+#endif
 namespace Zenject.Tests.IntegrationTests.Async.Addressable
 {
     public class AddressableTestUtils
     {
+        #if EXTENJECT_ADDRESSABLES
         public static IEnumerator GetAddressableReference(string key, Action<AssetReferenceGameObject> onFound)
         {
             AsyncOperationHandle<IList<IResourceLocation>> locationsHandle;
@@ -23,7 +25,7 @@ namespace Zenject.Tests.IntegrationTests.Async.Addressable
                 Assert.Inconclusive("You need to set TestAddressablePrefab key to run this test");
                 yield break;
             }
-        
+
             while (!locationsHandle.IsDone)
             {
                 yield return null;
@@ -44,5 +46,6 @@ namespace Zenject.Tests.IntegrationTests.Async.Addressable
 
             onFound?.Invoke(new AssetReferenceGameObject(resourceLocation.PrimaryKey));
         }
+        #endif
     }
 }

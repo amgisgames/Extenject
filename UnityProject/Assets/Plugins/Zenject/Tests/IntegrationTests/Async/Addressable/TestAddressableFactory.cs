@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
+#if EXTENJECT_ADDRESSABLES
 using UnityEngine.AddressableAssets;
+#endif
 using UnityEngine.TestTools;
 
 #if UNITASK_PLUGIN
@@ -15,17 +17,20 @@ namespace Zenject.Tests.IntegrationTests.Async.Addressable
 {
     public class TestAddressableFactory : ZenjectIntegrationTestFixture
     {
+#if EXTENJECT_ADDRESSABLES
         private AssetReferenceGameObject addressablePrefabReference;
-
         private IEnumerator ValidateTestDependency()
         {
             yield return AddressableTestUtils.GetAddressableReference("TestAddressablePrefab", r => addressablePrefabReference = r);
         }
+#endif
 
         [TearDown]
         public void Teardown()
         {
+            #if EXTENJECT_ADDRESSABLES
             addressablePrefabReference = null;
+            #endif
             Resources.UnloadUnusedAssets();
         }
 
@@ -33,11 +38,15 @@ namespace Zenject.Tests.IntegrationTests.Async.Addressable
         [Timeout(10000)]
         public IEnumerator FactoryInstantiatePrefabForComponent()
         {
+            #if EXTENJECT_ADDRESSABLES
             yield return ValidateTestDependency();
+            #endif
 
             PreInstall();
+            #if EXTENJECT_ADDRESSABLES
             Container.BindFactory<int, AddressableTargetComponent, AddressableTargetComponent.Factory>()
                 .FromComponentInAssetReference(addressablePrefabReference);
+                #endif
             PostInstall();
 
             yield return null;
@@ -70,11 +79,15 @@ namespace Zenject.Tests.IntegrationTests.Async.Addressable
         [Timeout(10000)]
         public IEnumerator FactoryInstantiatePrefab()
         {
+            #if EXTENJECT_ADDRESSABLES
             yield return ValidateTestDependency();
+            #endif
 
             PreInstall();
+            #if EXTENJECT_ADDRESSABLES
             Container.BindFactory<GameObject, SimpleFactory>()
                 .FromAssetReferenceGameObject(addressablePrefabReference);
+                #endif
             PostInstall();
 
             yield return null;
@@ -105,13 +118,17 @@ namespace Zenject.Tests.IntegrationTests.Async.Addressable
         [Timeout(10000)]
         public IEnumerator FactoryInstantiatePrefabForComponent_Pooled()
         {
+            #if EXTENJECT_ADDRESSABLES
             yield return ValidateTestDependency();
+            #endif
 
             PreInstall();
+            #if EXTENJECT_ADDRESSABLES
             Container.BindFactory<int, AddressableTargetComponent, AddressableTargetComponent.Factory>()
                 .FromMonoPoolableMemoryPoolAsync(x => x
                     .FromComponentInAssetReference(addressablePrefabReference)
                 );
+                #endif
             PostInstall();
 
             yield return null;

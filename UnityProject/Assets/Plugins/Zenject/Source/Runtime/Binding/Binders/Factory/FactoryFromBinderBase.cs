@@ -4,7 +4,9 @@ using ModestTree;
 
 #if !NOT_UNITY3D
 using UnityEngine;
+#if EXTENJECT_ADDRESSABLES
 using UnityEngine.AddressableAssets;
+#endif
 #endif
 
 namespace Zenject
@@ -210,7 +212,7 @@ namespace Zenject
 
             return new NameTransformScopeConcreteIdArgConditionCopyNonLazyBinder(BindInfo, gameObjectInfo);
         }
-
+#if EXTENJECT_ADDRESSABLES
         public NameTransformScopeConcreteIdArgConditionCopyNonLazyBinder FromComponentInAssetReference(AssetReference prefab)
         {
             BindingUtil.AssertIsInterfaceOrComponent(ContractType);
@@ -246,7 +248,7 @@ namespace Zenject
 
             return new NameTransformScopeConcreteIdArgConditionCopyNonLazyBinder(BindInfo, gameObjectInfo);
         }
-
+#endif
         public NameTransformScopeConcreteIdArgConditionCopyNonLazyBinder FromComponentInNewPrefabResource(string resourcePath)
         {
             BindingUtil.AssertIsValidResourcePath(resourcePath);
